@@ -13,7 +13,7 @@ Generates an image from an audio clip. A sound classifier labels what it hears, 
 
 ## Running it
 
-[`Complete_workflow.ipynb`](Complete_workflow.ipynb) holds the whole pipeline. It was written for Google Colab with a GPU runtime. Run the cells in order:
+[`Complete_workflow.ipynb`](Complete_workflow.ipynb) holds the whole pipeline. It was written for Google Colab with a GPU runtime and needs a CUDA GPU (the model runs in FP16). Run the cells in order:
 
 1. Install the dependencies and download the YAMNet model (`classifier.tflite`).
 2. Upload an audio file and set `audio_file_name` to its path. To convert MP3 files, put them in `mp3/` and run the conversion cells.
@@ -22,9 +22,3 @@ Generates an image from an audio clip. A sound classifier labels what it hears, 
 ## Stack
 
 MediaPipe (YAMNet), Hugging Face Diffusers, PyTorch, pydub, SciPy
-
-## Limitations
-
-- The prompt carries only the two most frequent labels, so a clip with many different sounds loses detail.
-- Each segment contributes only its top label, and the classifier's confidence scores are not used.
-- Image generation needs a CUDA GPU (the model runs in FP16).
